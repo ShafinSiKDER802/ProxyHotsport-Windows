@@ -1,0 +1,48 @@
+<Window x:Class="HotspotProxy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hotspot Proxy Gateway" Width="540" Height="740" WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="14">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock FontWeight="SemiBold" Text="Wi-Fi hotspot"/>
+      <Grid Margin="0,4,0,10">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="SSID"/><TextBox x:Name="Ssid"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="Password (8+ chars)"/><TextBox x:Name="Pass"/></StackPanel>
+      </Grid>
+
+      <TextBlock FontWeight="SemiBold" Text="Upstream proxy"/>
+      <ComboBox x:Name="Type" Margin="0,4,0,6" SelectedIndex="0">
+        <ComboBoxItem Content="SOCKS5"/>
+        <ComboBoxItem Content="HTTP CONNECT"/>
+        <ComboBoxItem Content="Direct (let Proxifier handle HotspotProxy.exe)"/>
+      </ComboBox>
+      <Grid Margin="0,0,0,6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="Host"/><TextBox x:Name="Host"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="Port"/><TextBox x:Name="PortBox"/></StackPanel>
+      </Grid>
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="Username (optional)"/><TextBox x:Name="User"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="Password (optional)"/><TextBox x:Name="UPass"/></StackPanel>
+      </Grid>
+
+      <CheckBox x:Name="Fallback" Content="If the proxy is down, fall back to direct Ethernet" Margin="0,0,0,4"/>
+      <CheckBox x:Name="Quic" Content="Block QUIC (UDP 443) so browsers use TCP and go through the proxy" Margin="0,0,0,6"/>
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="Hotspot gateway IP (auto-detected)"/><TextBox x:Name="Gateway"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="Internal relay port"/><TextBox x:Name="RelayPort"/></StackPanel>
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+        <Button x:Name="StartBtn" Content="Start" Width="100" Height="32" Click="Start_Click"/>
+        <Button x:Name="StopBtn" Content="Stop" Width="100" Height="32" Margin="8,0,0,0" IsEnabled="False" Click="Stop_Click"/>
+        <Button x:Name="TestBtn" Content="Test upstream" Width="120" Height="32" Margin="8,0,0,0" Click="Test_Click"/>
+      </StackPanel>
+      <TextBlock x:Name="Status" Text="Stopped" TextWrapping="Wrap" Margin="0,0,0,8"/>
+    </StackPanel>
+    <TextBox x:Name="LogBox" IsReadOnly="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" FontFamily="Consolas"/>
+  </DockPanel>
+</Window>

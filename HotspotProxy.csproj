@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>HotspotProxy</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Drop WinDivert.dll and WinDivert64.sys (v2.2.x, x64) in this folder; they are copied next to the exe. -->
+    <None Update="WinDivert.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('WinDivert.dll')" />
+    <None Update="WinDivert64.sys" CopyToOutputDirectory="PreserveNewest" Condition="Exists('WinDivert64.sys')" />
+  </ItemGroup>
+</Project>
